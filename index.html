@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TechEasy Clínica — Proposta para Carlos Mendes</title>
-<meta name="description" content="Demonstração acadêmica (TCC Técnico em Administração): como a TechEasy apresentaria sua solução à persona Carlos Mendes, dono de uma clínica.">
+<title>TechEasy Clínica | Cuidado com a rotina, clareza para decidir</title>
+<meta name="description" content="Apresentação demonstrativa da TechEasy Clínica: agenda, confirmações e gestão simples para clínicas.">
 <style>
   :root{
     --bg:#0B0D17; --card:#161A2B; --card2:#1F2440; --line:#2A2F45;
@@ -155,6 +155,50 @@
   footer ol{padding-left:18px;margin:8px 0 0}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media print{header.top,.pager,.modal,.toast{display:none!important}section.step{display:block!important;page-break-after:always}}
+  /* ajustes para telas pequenas */
+  @media(max-width:700px){
+    .wrap{padding-left:14px;padding-right:14px}
+    header.top{position:sticky;top:0}
+    .top .wrap{height:auto;min-height:58px;display:grid;grid-template-columns:auto 1fr;gap:8px;padding-top:8px;padding-bottom:8px}
+    .logo{font-size:16px}.badge-sim{display:none}
+    nav.steps{grid-column:1/-1;grid-row:2;width:100%;gap:4px;padding-bottom:2px}
+    nav.steps button{font-size:12px;padding:6px 9px}
+    nav.steps button span{width:18px;height:18px;margin-right:4px}
+    section.step{padding:24px 0 30px}
+    .hero{min-height:0;grid-template-columns:1fr;gap:8px;padding:12px 0}
+    .hero .squares{height:130px;order:2}
+    h1{font-size:clamp(30px,9vw,42px)}h2{font-size:26px}
+    p.lead{font-size:15px;margin-bottom:18px}
+    .persona{align-items:flex-start;padding:16px}.avatar{width:54px;height:54px;font-size:20px}
+    .grid{gap:12px}.card{padding:16px}
+    .app{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:14px}
+    .side{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px}
+    .side .brand,.side .role{grid-column:1/-1;width:auto}
+    .side button{text-align:center;padding:9px 6px;font-size:12px}
+    .side .role{margin-top:4px}
+    .main{padding:12px}
+    .row.between{align-items:flex-start}
+    #v-agenda .row.between,.row.between{gap:10px}
+    #btnConfirmar{width:100%}
+    .phone{margin:0 auto;width:min(100%,300px)}
+    .split{grid-template-columns:minmax(0,1fr)}
+    table{min-width:560px}
+    #v-pacientes table{min-width:470px}
+    .calc{grid-template-columns:minmax(0,1fr)}
+    .field label{gap:8px;align-items:flex-start}.field label output{text-align:right}
+    .res .big{font-size:36px}
+    .res dl{grid-template-columns:minmax(0,1fr) auto;font-size:13px;gap:9px}
+    .timeline{grid-template-columns:1fr 1fr}
+    .pager{margin-top:18px}.pager .btn{padding:10px 12px}.hint{font-size:11px}
+    footer{font-size:12px}footer ol{padding-left:16px}
+  }
+  @media(max-width:380px){
+    .wrap{padding-left:10px;padding-right:10px}
+    .timeline{grid-template-columns:1fr}
+    .side{grid-template-columns:1fr}
+    .side .brand,.side .role{grid-column:auto}
+    .pager{gap:6px}.pager .btn{font-size:13px;padding:9px}
+  }
 </style>
 </head>
 <body>
@@ -173,9 +217,9 @@
   <section class="step on" data-title="Abertura" id="s-capa">
     <div class="hero">
       <div>
-        <p class="eyebrow">Reunião comercial • Proposta personalizada</p>
-        <h1>Menos faltas, menos papel e a clínica inteira em um só lugar.</h1>
-        <p class="lead">Proposta da <b>TechEasy</b> para a <b>Clínica Mendes</b>, preparada a partir do diagnóstico feito com o Carlos e a equipe da recepção.</p>
+        <p class="eyebrow">Tecnologia próxima • Rotina mais leve para sua equipe</p>
+        <h1>Uma rotina mais leve para cuidar melhor de cada consulta.</h1>
+        <p class="lead">Uma proposta pensada para a <b>Clínica Mendes</b>: organize a agenda, facilite as confirmações e acompanhe os resultados em um só lugar.</p>
         <div class="card persona">
           <div class="avatar" aria-hidden="true">CM</div>
           <div>
@@ -185,7 +229,7 @@
         </div>
         <div class="row" style="margin-top:22px">
           <button class="btn" data-go="1">Começar a apresentação →</button>
-          <span class="hint">Use <kbd>←</kbd> <kbd>→</kbd> para navegar</span>
+          <span class="hint">Apresentação interativa • navegue pelas etapas</span>
         </div>
       </div>
       <div class="squares" aria-hidden="true">
@@ -202,11 +246,11 @@
   <section class="step" data-title="O que ouvimos" id="s-diag">
     <p class="eyebrow">Etapa 1 • Diagnóstico</p>
     <h2>O que ouvimos na sua clínica</h2>
-    <p class="lead">Antes de propor qualquer sistema, medimos o processo atual. Estes são os números que encontramos (premissas da simulação).</p>
+    <p class="lead">Para tornar a conversa concreta, usamos um cenário de referência com 800 agendamentos mensais. Os números abaixo são premissas ilustrativas e podem ser ajustados à realidade da clínica.</p>
     <div class="grid g4">
-      <div class="card"><div class="stat c-coral">160</div><b>faltas por mês</b><div class="muted small">20% dos 800 agendamentos — média de no-show observada no setor</div></div>
-      <div class="card"><div class="stat c-amber">R$ 24 mil</div><b>em consultas que não acontecem</b><div class="muted small">160 faltas × ticket médio de R$ 150</div></div>
-      <div class="card"><div class="stat c-lilac">27 h</div><b>por mês ao telefone</b><div class="muted small">800 confirmações × 2 minutos cada</div></div>
+      <div class="card"><div class="stat c-coral">160</div><b>faltas por mês</b><div class="muted small">Premissa de 20% de faltas sobre 800 agendamentos</div></div>
+      <div class="card"><div class="stat c-amber">R$ 24 mil</div><b>em consultas que não acontecem</b><div class="muted small">Estimativa bruta: 160 consultas × R$ 150</div></div>
+      <div class="card"><div class="stat c-lilac">27 h</div><b>por mês ao telefone</b><div class="muted small">Cerca de 2 minutos por confirmação, sem automação</div></div>
       <div class="card"><div class="stat c-purple">4</div><b>ferramentas soltas</b><div class="muted small">Caderno, WhatsApp pessoal, planilha e maquininha</div></div>
     </div>
     <div class="grid g2" style="margin-top:16px">
@@ -232,7 +276,7 @@
   <section class="step" data-title="Demonstração" id="s-demo">
     <p class="eyebrow">Etapa 2 • Demonstração ao vivo</p>
     <h2>TechEasy Clínica funcionando no seu dia a dia</h2>
-    <p class="lead">Clique nos módulos. Tudo aqui é uma simulação com pacientes fictícios.</p>
+    <p class="lead">Explore os módulos para ver um exemplo de agenda, atendimento e acompanhamento. Os nomes e registros são fictícios.</p>
 
     <div class="app" id="app">
       <aside class="side">
@@ -340,7 +384,7 @@
   <section class="step" data-title="Retorno" id="s-roi">
     <p class="eyebrow">Etapa 3 • Quanto você ganha</p>
     <h2>Calculadora de retorno da Clínica Mendes</h2>
-    <p class="lead">Mude as premissas. Usamos a <b>margem</b> da clínica sobre a consulta (descontado o repasse ao médico), e não o valor cheio, para não exagerar o ganho.</p>
+    <p class="lead">Ajuste os valores para explorar cenários. A estimativa considera a <b>margem da clínica</b> após o repasse profissional e deve ser validada com os custos reais.</p>
     <div class="calc">
       <div class="card">
         <div class="presets" id="presets">
@@ -420,14 +464,14 @@
   <section class="step" data-title="Próximo passo" id="s-next">
     <p class="eyebrow">Etapa 5 • Decisão</p>
     <h2>Proposta de piloto sem risco</h2>
-    <p class="lead">Para uma empresa nova, a melhor prova é o resultado na sua própria clínica.</p>
+    <p class="lead">Comece em pequena escala, acompanhe os indicadores e decida com base no que acontecer na rotina da clínica.</p>
     <div class="grid g3">
       <div class="card"><div class="stat c-lilac">60 dias</div><b>de piloto gratuito</b><div class="muted small">Agenda + confirmações automáticas</div></div>
       <div class="card"><div class="stat c-green">Meta</div><b>faltas abaixo de 17%</b><div class="muted small">Medimos antes e depois, juntos</div></div>
-      <div class="card"><div class="stat c-amber">Depois</div><b>você decide</b><div class="muted small">Se a meta for atingida, contrata o plano; se não, sai sem custo</div></div>
+      <div class="card"><div class="stat c-amber">Depois</div><b>você decide</b><div class="muted small">Ao final, vocês avaliam os resultados e decidem juntos se faz sentido continuar</div></div>
     </div>
     <div class="row" style="margin-top:24px">
-      <button class="btn" id="btnAceite">Simular: Carlos aceita o piloto</button>
+      <button class="btn" id="btnAceite">Simular aceite do piloto</button>
       <button class="btn ghost" data-go="0">Voltar ao início</button>
     </div>
   </section>
@@ -738,3 +782,5 @@
 </script>
 </body>
 </html>
+
+
