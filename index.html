@@ -199,6 +199,54 @@
     .side .brand,.side .role{grid-column:auto}
     .pager{gap:6px}.pager .btn{font-size:13px;padding:9px}
   }
+  /* mais espaço e hierarquia no celular */
+  @media(max-width:700px){
+    .wrap{padding-left:20px;padding-right:20px}
+    .top .wrap{padding-left:16px;padding-right:16px;row-gap:10px}
+    nav.steps{padding:2px 1px 7px;scroll-padding-inline:16px}
+    nav.steps button{flex:0 0 auto;padding:8px 12px;font-size:13px}
+    section.step{padding:30px 0 38px}
+    .hero{gap:18px;padding:10px 0 20px}
+    .hero>div:first-child{display:flex;flex-direction:column;align-items:stretch}
+    .hero .row{flex-direction:column;align-items:stretch;margin-top:20px!important}
+    .hero .row .btn{width:100%}.hero .hint{text-align:center}
+    h1{line-height:1.12;margin-bottom:16px}h2{line-height:1.2;margin-bottom:12px}
+    p.lead{line-height:1.65;margin-bottom:22px}
+    .grid{gap:16px}.card{padding:20px;border-radius:16px}
+    .persona{gap:12px;line-height:1.55}
+    .app{margin:8px -2px;border-radius:16px}
+    .side{padding:16px;gap:9px}.side button{min-height:42px;border:1px solid rgba(255,255,255,.06)}
+    .side .brand{padding:4px 4px 8px}
+    .side .role{padding:8px 4px 2px}
+    .main{padding:18px 14px}
+    .main .row{gap:10px}
+    .row.between{align-items:stretch}
+    #v-agenda .row.between{flex-direction:column}
+    #btnConfirmar{min-height:46px;white-space:normal}
+    #btnResetAg{min-width:46px;min-height:44px}
+    .split{gap:18px!important}
+    .phone{margin:4px auto 0}
+    .kpi{padding:18px}
+    .calc{gap:16px}
+    .presets{gap:8px}.presets button{padding:9px 12px}
+    .field{margin-bottom:20px}
+    input[type=search],input[type=number]{max-width:100%;min-height:44px}
+    .timeline{gap:12px}
+    .tl{padding:16px}
+    .pager{padding:0 2px;gap:10px}.pager .btn{min-height:44px}
+    .modal{padding:18px}.modal .box{padding:22px;width:100%}
+    .toast{width:calc(100% - 36px);text-align:center;bottom:14px}
+    footer{padding:26px 0 34px;line-height:1.6}
+  }
+  @media(max-width:380px){
+    .wrap{padding-left:18px;padding-right:18px}
+    .top .wrap{padding-left:14px;padding-right:14px}
+    section.step{padding-top:24px}
+    .card{padding:18px}
+    .timeline{grid-template-columns:1fr}
+    .side{grid-template-columns:1fr 1fr}
+    .pager .hint{min-width:42px;text-align:center}
+  }
 </style>
 </head>
 <body>
@@ -782,5 +830,6 @@
 </script>
 </body>
 </html>
+
 
 
